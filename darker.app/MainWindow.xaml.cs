@@ -1,9 +1,9 @@
-﻿using darker.Helpers;
-using darker.Models;
-using System;
+﻿using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media.Imaging;
+using darker.Helpers;
+using darker.Models;
 
 namespace darker
 {
@@ -55,7 +55,9 @@ namespace darker
         //Settings menu item
         private void Settings_Click(object sender, RoutedEventArgs e)
         {
-            var settingsWindow = Application.Current.Windows.OfType<SettingsWindow>().FirstOrDefault();
+            var settingsWindow = Application
+                .Current.Windows.OfType<SettingsWindow>()
+                .FirstOrDefault();
             if (settingsWindow == null)
             {
                 settingsWindow = new SettingsWindow();
@@ -78,9 +80,10 @@ namespace darker
         {
             var theme = RegistryThemeHelper.GetWindowsTheme();
 
-            darkerIcon.IconSource = theme == UITheme.Light
-                ? new BitmapImage(new Uri(@"pack://application:,,,/Resources/night_b.ico"))
-                : new BitmapImage(new Uri(@"pack://application:,,,/Resources/day_w.ico"));
+            darkerIcon.IconSource =
+                theme == UITheme.Light
+                    ? new BitmapImage(new Uri(@"pack://application:,,,/Resources/night_b.ico"))
+                    : new BitmapImage(new Uri(@"pack://application:,,,/Resources/day_w.ico"));
         }
 
         private void SetDarkerAppTheme()
@@ -89,17 +92,28 @@ namespace darker
             if (apptheme == UITheme.Light)
             {
                 Application.Current.Resources.MergedDictionaries.Clear();
-                Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = new Uri("/Resources/Themes/LightTheme.xaml", UriKind.Relative) });
+                Application.Current.Resources.MergedDictionaries.Add(
+                    new ResourceDictionary()
+                    {
+                        Source = new Uri("/Resources/Themes/LightTheme.xaml", UriKind.Relative),
+                    }
+                );
             }
             else
             {
                 Application.Current.Resources.MergedDictionaries.Clear();
-                Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary() { Source = new Uri("/Resources/Themes/DarkTheme.xaml", UriKind.Relative) });
+                Application.Current.Resources.MergedDictionaries.Add(
+                    new ResourceDictionary()
+                    {
+                        Source = new Uri("/Resources/Themes/DarkTheme.xaml", UriKind.Relative),
+                    }
+                );
             }
         }
 
         //Single instance management for app windows
-        public static void OpenWindow<T>() where T : Window
+        public static void OpenWindow<T>()
+            where T : Window
         {
             var windows = Application.Current.Windows.Cast<Window>();
             var any = windows.Any(s => s is T);

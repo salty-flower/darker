@@ -8,6 +8,6 @@ namespace darker.Models
     {
         Both = 1,
         OnlySystem,
-        OnlyApps
+        OnlyApps,
     }
 }

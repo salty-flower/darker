@@ -1,8 +1,8 @@
-﻿using darker.Models;
-using Microsoft.Win32;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Reflection;
 using System.Windows;
+using darker.Models;
+using Microsoft.Win32;
 
 namespace darker
 {
@@ -58,7 +58,9 @@ namespace darker
         //Start with Windows checkbox
         private void CheckForAutostart()
         {
-            using var reg = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
+            using var reg = Registry.CurrentUser.OpenSubKey(
+                @"Software\Microsoft\Windows\CurrentVersion\Run"
+            );
             if (reg != null)
             {
                 var sVal = reg.GetValue("darker", "").ToString();
@@ -102,15 +104,19 @@ namespace darker
         //Launch on startup settings checkbox interactions
         private void AutoS_Checked(object sender, RoutedEventArgs e)
         {
-            using var key =
-                Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true);
+            using var key = Registry.CurrentUser.OpenSubKey(
+                @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
+                true
+            );
             key.SetValue("darker", Process.GetCurrentProcess().MainModule.FileName);
         }
 
         private void AutoS_Unchecked(object sender, RoutedEventArgs e)
         {
-            using var key =
-                Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true);
+            using var key = Registry.CurrentUser.OpenSubKey(
+                @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
+                true
+            );
             key.DeleteValue("darker", false);
         }
 
@@ -121,7 +127,10 @@ namespace darker
         }
 
         //Handle GH link navigation
-        private void Link_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        private void Link_RequestNavigate(
+            object sender,
+            System.Windows.Navigation.RequestNavigateEventArgs e
+        )
         {
             Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
             e.Handled = true;

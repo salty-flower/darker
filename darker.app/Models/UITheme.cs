@@ -9,9 +9,10 @@
         /// Light
         /// </summary>
         Light,
+
         /// <summary>
         /// Dark
         /// </summary>
-        Dark
+        Dark,
     }
 }

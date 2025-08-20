@@ -4,7 +4,7 @@
              xmlns:local="clr-namespace:darker">
     <Application.Resources>
         <ResourceDictionary>
-            
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>
